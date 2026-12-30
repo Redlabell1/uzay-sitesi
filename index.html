@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-state="gate">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a"><title>·</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="fog"><canvas id="sky"></canvas></div>
+<canvas id="fx"></canvas>
+<div class="grain"></div>
+<div class="cursor"><b></b><b></b><b></b><b></b><b></b><b></b><i><span></span></i></div>
+<button class="gate" aria-label="hold to enter, sound on"><span class="gate-label"></span><span class="gate-line"></span><span class="gate-sound"><span class="bars"><i></i><i></i><i></i></span>sound on</span></button>
+
+<main>
+<section class="hero">
+  <header class="hero-top reveal" style="--i:1">
+    <div class="hero-id"><div class="avatar" data-avatar></div><p><span data-ulke></span> · <time class="mono" data-saat>--:--</time></p></div>
+    <a class="chip" href="#now"><span class="dot" data-nokta></span><span data-durum>checking discord</span></a>
+  </header>
+  <div class="hero-mid">
+    <div class="word-wrap"><h1 class="word" data-shape="text" data-ad></h1><canvas id="liquid"></canvas></div>
+    <p class="bio reveal" style="--i:2" data-altyazi></p>
+    <div class="reveal" style="--i:3"><a class="chip big" data-discord target="_blank" rel="noopener">Discord</a></div>
+  </div>
+  <div class="hero-bot">
+    <div class="lyrics reveal" style="--i:4" data-lyrics><p class="now-line"></p><p class="next-line"></p></div>
+    <section class="player card reveal" style="--i:5">
+      <div class="row"><div class="cover" data-kapak></div><div class="track"><b data-sarki></b><small data-sanatci></small></div>
+      <canvas class="viz" width="190" height="40"></canvas><span class="mono time" data-sure>0:00 / -:--</span>
+      <button class="ib" data-tam title="lyrics (l)" aria-label="full screen lyrics"><svg viewBox="0 0 24 24"><path d="m11 7.6-6 8.2 2.2 2.2L15 12"/><circle cx="16" cy="7" r="5"/><path d="M16 21c-5-3-7 2-10 1s-3-3-1.500-4.500"/></svg></button>
+      <label class="vol"><input type="range" min="0" max="1" step=".01" value=".35" aria-label="volume"><button class="ib" data-sessiz aria-label="mute"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg></button></label>
+      <button class="play" data-play aria-label="play"></button></div>
+      <input class="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="seek">
+    </section>
+  </div>
+  <a href="#now" class="badge reveal" style="--i:6" aria-label="scroll down"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="47" class="tr"/><circle cx="60" cy="60" r="47" class="pr" transform="rotate(-90 60 60)"/><g class="spin"><path id="cp" d="M60,60m-36,0a36,36 0 1,1 72,0a36,36 0 1,1 -72,0" fill="none"/><text><textPath href="#cp" textLength="224">scroll down · scroll down · scroll down ·</textPath></text></g></svg><span>↓</span></a>
+</section>
+
+<div class="below rise" id="now"><header class="sh"><p><i></i><span>what's happening, live</span></p><h2 class="st ghost" data-shape="text">now.</h2></header></div>
+
+<section class="dive"><div class="stage">
+  <div class="atmo"></div><div class="globe" data-cursor="drag"></div>
+  <div class="hud-l"><h3><span class="live"></span>here now</h3><p class="count">1</p><p class="mono small" data-ziyaret></p></div>
+  <div class="hud-r"><h3>today</h3><p class="cty"><b class="mono">TR</b><span>türkiye</span><em data-bugun>1</em></p></div>
+  <p class="hint">drag the earth to turn it</p><p class="cue"><span></span><i></i></p>
+  <canvas id="map"></canvas>
+  <div class="map-hud mono"><p class="coords"></p><p class="scale"><span></span><i></i><small></small></p><p class="mh"></p></div>
+  <div class="reticle"><svg viewBox="-100 -100 200 200"><circle r="92"/><circle r="58"/><path d="M0-100V-80M0 100V80M-100 0H-80M100 0H80"/><path class="c" d="M-40-28V-40H-28M28-40H40V-28M40 28V40H28M-28 40H-40V28"/><rect x="-3.500" y="-3.500" width="7" height="7" transform="rotate(45)"/></svg><p><b data-sehir></b><span class="mono" data-konum></span></p></div>
+  <p class="alt"><span>altitude</span><b class="mono"></b></p>
+  <div class="win"><canvas id="win"></canvas></div>
+  <div class="wx"><h3 data-sehir></h3><p class="mono wx-time"></p><p class="wx-temp">–<sup>°c</sup></p><div class="wx-side"><h4>checking the sky</h4><p class="wx-more"></p><svg class="arc" viewBox="0 0 300 110"><path d="M10 90A140 78 0 0 1 290 90"/><path class="on" d="M10 90A140 78 0 0 1 290 90"/><path d="M0 90H300" class="hz"/><circle r="5"/></svg><p class="arc-t mono"><span></span><b></b><span></span></p></div><ol class="hours"></ol></div>
+  <div class="room"><div class="glow"></div><div class="orbit"><i></i><i></i><i></i><b></b></div><h3 class="room-t">discord</h3><p class="room-s"><span class="dot" data-nokta></span><span data-durum2></span></p>
+    <div class="room-b"><p data-ust>nothing playing</p><h2 data-ne>just here</h2><a class="dc card" data-discord target="_blank" rel="noopener"><div class="avatar" data-avatar></div><div><b data-dad></b><small data-dkul></small></div><svg class="flowers" viewBox="0 0 200 60"></svg></a></div></div>
+  <nav class="rail"><p class="mono">now</p><button data-g=".06"><i><u></u></i>here now</button><button data-g=".73"><i><u></u></i><span data-sehir></span></button><button data-g=".97"><i><u></u></i>discord</button></nav>
+</div></section>
+
+<section class="craft" id="craft"><div class="craft-s"><canvas id="craft3d"></canvas>
+  <div class="craft-t"><p class="mono">01 / craft</p><h2>raw signal.</h2><p>every build starts as noise.</p></div>
+  <div class="craft-t"><p class="mono">02 / c#</p><h2>take it apart.</h2><p>see how each piece holds.</p></div>
+  <div class="craft-t"><p class="mono">03 / c++</p><h2>wire it tight.</h2><p>close to the metal, no waste.</p></div>
+  <div class="craft-t"><p class="mono">04 / lua</p><h2>let it run.</h2><p>then go straight through.</p></div>
+  <div class="craft-bar"><i></i></div></div></section>
+<div class="below rise" id="guestbook"><header class="sh"><p><i></i><span>leave a note on the wall</span></p><h2 class="st split">guestbook.</h2></header>
+<div class="book"><form class="card" novalidate><div class="ft"><h3>sign the wall</h3><div class="modes"><button type="button" class="on">T words</button><button type="button">✎ drawing</button></div></div>
+<input maxlength="24" placeholder="name (optional)" name="ad"><textarea maxlength="140" rows="4" placeholder="say something nice" name="not"></textarea><canvas class="pad" width="560" height="260" hidden></canvas>
+<div class="ff"><span class="mono small">140</span><button class="white">↑ sign</button></div></form><div class="wall"></div></div></div>
+
+<footer><p class="word foot ghost" data-shape="text" data-ad></p><p>say hi</p><p class="links"><a class="chip" data-discord target="_blank" rel="noopener">Discord</a><a class="chip" href="https://open-meteo.com" target="_blank" rel="noopener">Weather by Open-Meteo</a></p><button class="white" data-bas>↑ back to the start</button><p class="mono small" data-ad></p></footer>
+<a class="last" target="_blank" rel="noopener"><div class="logo-isik"><div class="logo3d"></div></div><p class="mono"></p><h2></h2></a>
+</main>
+
+<aside class="mini card"><div class="cover" data-kapak></div><div class="track"><b data-sarki></b><small data-mini></small></div><canvas class="viz" width="40" height="28"></canvas><button class="ib" data-tam aria-label="full screen lyrics">♪</button><button class="play" data-play aria-label="play"></button></aside>
+<div class="full" hidden><button class="ib" aria-label="close">✕</button><div></div></div>
+
+<script src="ayar.js"></script><script src="lrc.js"></script><script src="dunya.js"></script><script src="muzik.js"></script><script src="uzay.js"></script><script src="sahne.js"></script><script src="muzik-veri.js"></script><script src="efekt.js"></script><script src="muzik-bas.js"></script><script src="tas.js"></script><script src="yumusak.js"></script><script src="craft.js"></script><script src="defter.js"></script>
+</body></html>
